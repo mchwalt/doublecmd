@@ -39,6 +39,8 @@ fork revision counter.
 - Built-in terminal: split terminal window layout; new "Terminal mode" option in
   Options > Layout (single shared terminal / per panel / per tab).
 - Viewer: faster painting of large images, image scaling via the Image32 library.
+- Delete: new options to confirm deleting read-only and hidden/system files (both on
+  by default).
 - Better captions/hints for panel tabs of archives, Stash, search results and iCloud.
 
 ### Fixed (via upstream merge)
