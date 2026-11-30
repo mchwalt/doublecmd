@@ -34,7 +34,7 @@ uses
     {$IF DEFINED(UNIX)}
     , DCFileAttributes
       {$IFDEF DARWIN}
-      , MacOSAll, CocoaAll, uDarwinFile
+      , MacOSAll, CocoaAll, DCDarwin, uDarwinFile
       {$ENDIF}
     {$ENDIF}
     ;
@@ -176,6 +176,11 @@ procedure FixDateNamesToUTF8;
 
 function ParamStrU(Param: Integer): String; overload;
 function ParamStrU(const Param: String): String; overload;
+
+{en
+   Get process current directory
+}
+function GetCurrentDirectory(Process: THandle): String;
 
 {en
   Get the current username of the current session
@@ -902,6 +907,19 @@ end;
 constructor EInvalidQuoting.Create;
 begin
   inherited Create(rsMsgInvalidQuoting);
+end;
+
+function GetCurrentDirectory(Process: THandle): String;
+begin
+{$IF DEFINED(MSWINDOWS)}
+  Result := GetRemoteProcessCurrentDirectory(Process);
+{$ELSEIF DEFINED(DARWIN)}
+  Result := GetProcessCurrentDirectory(Process);
+{$ELSEIF DEFINED(XDG)}
+  Result := fpReadLink('/proc/' + IntToStr(Process) + '/cwd');
+{$ELSE}
+  Result := EmptyStr;
+{$ENDIF}
 end;
 
 { GetCurrentUserName }

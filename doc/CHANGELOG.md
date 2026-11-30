@@ -11,6 +11,29 @@ fork revision counter.
 
 ## [Unreleased]
 
+## [1.3.0-tc.13] - 2026-11-30
+
+### Added (via upstream merge)
+- Delete confirmation for read-only and hidden/system files (new options, on by default).
+- Change Attributes: load attributes from the file under cursor or from the clipboard,
+  plus an "Advanced..." dialog.
+- Built-in terminal: split window layout, follows/sets the panel directory (Windows).
+- Viewer: much faster painting and better scaling of large images.
+
+### Changed (via upstream merge)
+- Ctrl+Shift+C (copy full names) now belongs to the file panel, no longer clashing
+  with the built-in terminal.
+- Ctrl+G (jump to position) moved to hotkey list version 74, because upstream now
+  uses version 73; existing configs get Ctrl+G added again if missing.
+
+### Fixed (via upstream merge)
+- File panel reload after file system changes is non-blocking and more reliable.
+- cm_ShowCmdLineHistory with hidden command line; various viewer repaint issues.
+
+### Internal
+- Merged upstream Double Commander up to `8b6da5e44` (97 commits, two conflicts resolved:
+  hotkey version in `uglobs.pas`, Layout options page in `foptionslayout.lfm`).
+
 ## [1.3.0-tc.12] - 2026-11-10
 
 ### Added (via upstream merge)
