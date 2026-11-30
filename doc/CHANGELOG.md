@@ -11,14 +11,7 @@ fork revision counter.
 
 ## [Unreleased]
 
-## [1.3.0-tc.13] - 2026-11-30
-
-### Added (via upstream merge)
-- Delete confirmation for read-only and hidden/system files (new options, on by default).
-- Change Attributes: load attributes from the file under cursor or from the clipboard,
-  plus an "Advanced..." dialog.
-- Built-in terminal: split window layout, follows/sets the panel directory (Windows).
-- Viewer: much faster painting and better scaling of large images.
+## [1.3.0-tc.14] - 2026-11-30
 
 ### Changed (via upstream merge)
 - Ctrl+Shift+C (copy full names) now belongs to the file panel, no longer clashing
@@ -26,13 +19,37 @@ fork revision counter.
 - Ctrl+G (jump to position) moved to hotkey list version 74, because upstream now
   uses version 73; existing configs get Ctrl+G added again if missing.
 
+### Added (via upstream merge)
+- Lua scripting: SysUtils.RunCommand and SysUtils.EscapeStr.
+
 ### Fixed (via upstream merge)
 - File panel reload after file system changes is non-blocking and more reliable.
-- cm_ShowCmdLineHistory with hidden command line; various viewer repaint issues.
+- cm_ShowCmdLineHistory with hidden command line; consistent name sorting in
+  Open With and Synchronize Directories.
 
 ### Internal
-- Merged upstream Double Commander up to `8b6da5e44` (97 commits, two conflicts resolved:
-  hotkey version in `uglobs.pas`, Layout options page in `foptionslayout.lfm`).
+- Merged upstream Double Commander up to `8b6da5e44` (47 commits on top of tc.13). One
+  conflict in `uglobs.pas`: upstream took hotkey version 73, fork's Ctrl+G moved to 74.
+
+## [1.3.0-tc.13] - 2026-11-16
+
+### Added (via upstream merge)
+- Change Attributes dialog: "Advanced..." section; load attributes from the file under
+  the cursor or from a file in the clipboard.
+- Built-in terminal: split terminal window layout; new "Terminal mode" option in
+  Options > Layout (single shared terminal / per panel / per tab).
+- Viewer: faster painting of large images, image scaling via the Image32 library.
+- Better captions/hints for panel tabs of archives, Stash, search results and iCloud.
+
+### Fixed (via upstream merge)
+- Built-in terminal starts in the correct directory on Windows.
+- Memory leak in reading the file name from the clipboard; drag and drop on toolbars
+  under Wayland; viewer repaint after mirroring an image.
+
+### Internal
+- Merged upstream Double Commander up to `da9dc1b47` (47 commits, 80 files). One conflict
+  in `foptionslayout.lfm`: upstream's new `rgTermMode` shifted the tab order, so the fork's
+  "Show file position index in footer" checkbox now has TabOrder 22.
 
 ## [1.3.0-tc.12] - 2026-11-10
 
