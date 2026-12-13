@@ -12,8 +12,11 @@ fork revision counter.
 ## [Unreleased]
 
 ### Fixed
-- German Files menu: Alt+D, V opens "Vergleiche nach Inhalt" again (TC style);
-  "Verzeichnis erstellen" moved to E to avoid a duplicate accelerator.
+- German Files menu: Alt+D, V opens "Vergleiche nach Inhalt" again (TC style).
+
+### Changed
+- Files menu: "Create Directory" entry hidden, as in Total Commander (F7 does it);
+  frees V in the German menu.
 
 ### Changed (via upstream merge)
 - Non-blocking directory loading: changing directories (incl. history, address bar,

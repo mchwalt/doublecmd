@@ -2536,7 +2536,7 @@ msgstr "Verkleinern"
 
 #: tfrmmain.actmakedir.caption
 msgid "Create &Directory"
-msgstr "Verzeichnis &erstellen"
+msgstr "&Verzeichnis erstellen"
 
 #: tfrmmain.actmapnetworkdrive.caption
 msgid "Map Network Drive..."

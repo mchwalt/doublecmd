@@ -1103,6 +1103,7 @@ object frmMain: TfrmMain
       end
       object miMakeDir: TMenuItem
         Action = actMakeDir
+        Visible = False
       end
       object miLine1: TMenuItem
         Caption = '-'
