@@ -2144,7 +2144,7 @@ msgstr "&Alle Tabs schließen"
 
 #: tfrmmain.actcloseduplicatetabs.caption
 msgid "Close Duplicate Tabs"
-msgstr "Doppelte Tabs schließen"
+msgstr "&Doppelte Tabs schließen"
 
 #: tfrmmain.actclosetab.caption
 msgid "&Close Tab"
@@ -2502,7 +2502,7 @@ msgstr "Vorschaubilder im linken Dateifenster"
 
 #: tfrmmain.actloadfavoritetabs.caption
 msgid "Load tabs from Favorite Tabs"
-msgstr "Tabs von ☆-Tabs laden"
+msgstr "Tabs von ☆-Tabs lad&en"
 
 #: tfrmmain.actloadlist.caption
 msgid "Load List"
@@ -2669,7 +2669,7 @@ msgstr "Vorigen ☆-Tab aus der Liste laden"
 
 #: tfrmmain.actprevtab.caption
 msgid "Switch to &Previous Tab"
-msgstr "Zum v&origen Tab wechseln"
+msgstr "Zum &vorigen Tab wechseln"
 
 #: tfrmmain.actquickfilter.caption
 msgid "Quick filter"
@@ -2689,7 +2689,7 @@ msgstr "&Quelle neu einlesen"
 
 #: tfrmmain.actreloadfavoritetabs.caption
 msgid "Reload the last Favorite Tabs loaded"
-msgstr "Zuletzt geladenen ☆-Tab erneut laden"
+msgstr "Zuletzt geladenen ☆-Tab erneut &laden"
 
 #: tfrmmain.actremovefromstash.caption
 msgid "Remove Stash Items"
@@ -2715,7 +2715,7 @@ msgstr "&Tab umbenennen"
 
 #: tfrmmain.actresavefavoritetabs.caption
 msgid "Resave on the last Favorite Tabs loaded"
-msgstr "Erneut in zuletzt geladenem ☆-Tab speichern"
+msgstr "Erneut in zuletzt geladenem ☆-Tab &speichern"
 
 #: tfrmmain.actrestoreselection.caption
 msgid "&Restore Selection"
@@ -2779,7 +2779,7 @@ msgstr "Terminal/Komman&dozeilenfenster öffnen"
 
 #: tfrmmain.actsavefavoritetabs.caption
 msgid "Save current tabs to a New Favorite Tabs"
-msgstr "Aktuelle Tabs als neuen ☆-Tab speichern"
+msgstr "Aktuelle Tabs als neuen ☆-Tab spei&chern"
 
 #: tfrmmain.actsavefiledetailstofile.caption
 msgid "Save all shown columns to file"
@@ -2795,7 +2795,7 @@ msgstr "Auswahl in Datei &speichern …"
 
 #: tfrmmain.actsavetabs.caption
 msgid "&Save Tabs to File"
-msgstr "Tabs in Datei &speichern"
+msgstr "Tabs in Datei s&peichern"
 
 #: tfrmmain.actsearch.caption
 msgid "&Search..."
@@ -2803,19 +2803,19 @@ msgstr "&Suchen …"
 
 #: tfrmmain.actsetalltabsoptiondirsinnewtab.caption
 msgid "All tabs Locked with Dir Opened in New Tabs"
-msgstr "Alle Tabs gesperrt, Verzeichniswechsel öffnet neuen Tab"
+msgstr "Alle Tabs gesperrt, Verzeichniswechsel öffnet neuen Ta&b"
 
 #: tfrmmain.actsetalltabsoptionnormal.caption
 msgid "Set all tabs to Normal"
-msgstr "Alle Tabs normal (entsperrt)"
+msgstr "&Alle Tabs normal (entsperrt)"
 
 #: tfrmmain.actsetalltabsoptionpathlocked.caption
 msgid "Set all tabs to Locked"
-msgstr "Alle Tabs gesperrt, kein Verzeichniswechsel möglich"
+msgstr "Alle Tabs gesperrt, &kein Verzeichniswechsel möglich"
 
 #: tfrmmain.actsetalltabsoptionpathresets.caption
 msgid "All tabs Locked with Dir Changes Allowed"
-msgstr "Alle Tabs gesperrt, Verzeichniswechsel möglich"
+msgstr "Alle Tabs gesperrt, Verzeichniswechsel &möglich"
 
 #: tfrmmain.actsetfileproperties.caption
 msgid "Change &Attributes..."
@@ -2827,7 +2827,7 @@ msgstr ""
 
 #: tfrmmain.actsettaboptiondirsinnewtab.caption
 msgid "Locked with Directories Opened in New &Tabs"
-msgstr "Gesperrt, Verzeichniswechsel öffnet neuen Tab"
+msgstr "Gesperrt, Verzeichniswechsel öffnet neuen &Tab"
 
 #: tfrmmain.actsettaboptionnormal.caption
 msgid "&Normal"

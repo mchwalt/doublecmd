@@ -11,6 +11,11 @@ fork revision counter.
 
 ## [Unreleased]
 
+### Fixed
+- German Tabs and ☆-Tabs menus: no duplicate accelerators any more (O, S), and
+  all entries incl. Tab options have a letter (e.g. Alt+T,V previous tab,
+  Alt+T,P save tabs to file, Alt+T,D close duplicate tabs).
+
 ## [1.3.0-tc.16] - 2026-12-13
 
 ### Changed
