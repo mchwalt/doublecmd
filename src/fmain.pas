@@ -720,6 +720,13 @@ type
     procedure WindowStateUpdate(Data: PtrInt);
 {$ENDIF}
   private
+    FFileSourceInMainThread: IFileSource;
+    FFileViewInMainThread: TFileView;
+    FDoFileSourceDefaultViewResultInMainThread: Boolean;
+    function doFileSourceDefaultViewInMainThread(FileSource: IFileSource; var FileView: TFileView): Boolean;
+    procedure callDoFileSourceDefaultViewFromMainThread;
+    function doFileSourceDefaultView(FileSource: IFileSource; var FileView: TFileView): Boolean;
+  private
     { Private declarations }
     FMainSplitterPos: Double;
     PanelSelected: TFilePanelSelect;
@@ -834,6 +841,7 @@ type
     procedure GlobalMacOSKeyDownHandler(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure OpenNewWindow(Sender: TObject);
     procedure installMacOSFNKeyTap(Sender: TObject; var Done: Boolean);
+    procedure setThemeColor;
     {$ENDIF}
 
   protected
@@ -989,7 +997,7 @@ implementation
 {$R *.lfm}
 
 uses
-  Themes, uFileProcs, uShellContextMenu, fTreeViewMenu,
+  Themes, uThreadCoordinator, uFileProcs, uShellContextMenu, fTreeViewMenu,
   Math, LCLIntf, Dialogs, uGlobs, uLng, uMasks, fCopyMoveDlg, uQuickViewPanel,
   uShowMsg, uDCUtils, uLog, uGlobsPaths, LCLProc, uOSUtils, uPixMapManager, LazUTF8,
   LazLogger, uKeyboard,
@@ -3140,6 +3148,7 @@ begin
   Screen.Cursors[crArrowLink] := LoadCursorFromLazarusResource('ArrowLink');
 
 {$IF DEFINED(DARWIN)}
+  setThemeColor;
   setMacOSAppMenu;
   setMacOSDockMenu;
 {$ENDIF}
@@ -3751,7 +3760,7 @@ begin
   if Sender is TMenuItem then
   begin
     HistoryIndexesFromTag((Sender as TMenuItem).Tag, FileSourceIndex, PathIndex);
-    ActiveFrame.GoToHistoryIndex(FileSourceIndex, PathIndex);
+    ActiveFrame.GoToHistoryIndexInNewThread(FileSourceIndex, PathIndex);
   end;
 end;
 
@@ -4730,8 +4739,7 @@ begin
   FileView.Free;
 end;
 
-function TfrmMain.FileViewAutoSwitch(FileSource: IFileSource; var FileView: TFileView;
-  Reason: TChangePathReason; const NewPath: String): Boolean;
+function TfrmMain.doFileSourceDefaultView(FileSource: IFileSource; var FileView: TFileView): Boolean;
 var
   AName: String;
   Index: Integer;
@@ -4742,6 +4750,71 @@ var
   RestoreFocus: Boolean;
   ColSe: TPanelColumnsClass;
   DefaultView: TFileSourceFields;
+begin
+  Result:= True;
+  Page:= TFileViewPage(FileView.NotebookPage);
+  RestoreFocus:= (ActiveFrame = FileView);
+
+  AName:= '<' + FileSource.FileSystem + '>';
+  ColSe:= ColSet.GetColumnSet(AName, FileSource.FileSystem);
+  if (ColSe = nil) then
+  begin
+    if FileSource.GetDefaultView(DefaultView) then
+    begin
+      AWidth:= 0;
+      for Index:= 0 to High(DefaultView) do
+      begin
+        AWidth += DefaultView[Index].Width;
+      end;
+      AClientWidth:= FileView.ClientWidth;
+      // Scale columns width
+      if AWidth < AClientWidth then
+      begin
+        for Index:= 0 to High(DefaultView) do
+        begin
+          Percent:= DefaultView[Index].Width / AWidth;
+          DefaultView[Index].Width:= Floor(AClientWidth * Percent);
+        end;
+      end;
+      ColSe:= TPanelColumnsClass.Create;
+      for Index:= 0 to High(DefaultView) do
+      begin
+        with DefaultView[Index] do
+          ColSe.Add(Header, Content, Width, Align);
+      end;
+      ColSe.FileSystem:= FileSource.FileSystem;
+      ColSe.Name:= AName;
+      ColSet.Add(ColSe);
+    end;
+  end;
+  if Assigned(ColSe) then
+  begin
+    // Save current file view type
+    Page.BackupViewClass := TFileViewClass(FileView.ClassType);
+
+    if (FileView is TColumnsFileView) then
+    begin
+      // Save current columns set name
+      Page.BackupColumnSet:= TColumnsFileView(FileView).ActiveColm;
+      TColumnsFileView(Page.FileView).SetColumnSet(ColSe.Name);
+    end
+    else begin
+      Result:= False;
+      Page.RemoveComponent(FileView);
+      Application.QueueAsyncCall(@FileViewFreeAsync, PtrInt(FileView));
+      FileView:= TColumnsFileView.Create(Page, FileView, ColSe.Name);
+      if Assigned(Page.OnChangeFileView) then Page.OnChangeFileView(FileView);
+      if RestoreFocus then Page.FileView.SetFocus;
+    end;
+    Page.BackupViewMode:= FileSource.FileSystem;
+  end;
+end;
+
+function TfrmMain.FileViewAutoSwitch(FileSource: IFileSource; var FileView: TFileView;
+  Reason: TChangePathReason; const NewPath: String): Boolean;
+var
+  Page: TFileViewPage;
+  RestoreFocus: Boolean;
 begin
   Result:= True;
 
@@ -4757,59 +4830,7 @@ begin
     RestoreFocus:= (ActiveFrame = FileView);
     if (fspDefaultView in FileSource.Properties) then
     begin
-      AName:= '<' + FileSource.FileSystem + '>';
-      ColSe:= ColSet.GetColumnSet(AName, FileSource.FileSystem);
-      if (ColSe = nil) then
-      begin
-        if FileSource.GetDefaultView(DefaultView) then
-        begin
-          AWidth:= 0;
-          for Index:= 0 to High(DefaultView) do
-          begin
-            AWidth += DefaultView[Index].Width;
-          end;
-          AClientWidth:= FileView.ClientWidth;
-          // Scale columns width
-          if AWidth < AClientWidth then
-          begin
-            for Index:= 0 to High(DefaultView) do
-            begin
-              Percent:= DefaultView[Index].Width / AWidth;
-              DefaultView[Index].Width:= Floor(AClientWidth * Percent);
-            end;
-          end;
-          ColSe:= TPanelColumnsClass.Create;
-          for Index:= 0 to High(DefaultView) do
-          begin
-            with DefaultView[Index] do
-              ColSe.Add(Header, Content, Width, Align);
-          end;
-          ColSe.FileSystem:= FileSource.FileSystem;
-          ColSe.Name:= AName;
-          ColSet.Add(ColSe);
-        end;
-      end;
-      if Assigned(ColSe) then
-      begin
-        // Save current file view type
-        Page.BackupViewClass := TFileViewClass(FileView.ClassType);
-
-        if (FileView is TColumnsFileView) then
-        begin
-          // Save current columns set name
-          Page.BackupColumnSet:= TColumnsFileView(FileView).ActiveColm;
-          TColumnsFileView(Page.FileView).SetColumnSet(ColSe.Name);
-        end
-        else begin
-          Result:= False;
-          Page.RemoveComponent(FileView);
-          Application.QueueAsyncCall(@FileViewFreeAsync, PtrInt(FileView));
-          FileView:= TColumnsFileView.Create(Page, FileView, ColSe.Name);
-          if Assigned(Page.OnChangeFileView) then Page.OnChangeFileView(FileView);
-          if RestoreFocus then Page.FileView.SetFocus;
-        end;
-        Page.BackupViewMode:= FileSource.FileSystem;
-      end;
+      Result:= doFileSourceDefaultViewInMainThread(FileSource, FileView);
     end
     else if (Length(Page.BackupViewMode) > 0) then
     begin
@@ -4818,7 +4839,7 @@ begin
       if (FileView is Page.BackupViewClass) then
       begin
         if (FileView is TColumnsFileView) then
-          TColumnsFileView(FileView).SetColumnSet(Page.BackupColumnSet)
+          TMTCoordinator.ui(@TColumnsFileView(FileView).SetColumnSet, Page.BackupColumnSet);
       end
       else begin
         Result:= False;
@@ -4831,7 +4852,8 @@ begin
         end;
         if Assigned(Page.OnChangeFileView) then Page.OnChangeFileView(FileView);
       end;
-      if RestoreFocus then Page.FileView.SetFocus;
+      if RestoreFocus then
+        TMTCoordinator.ui( @Page.FileView.SetFocus );
     end;
     if not Result then
     begin
@@ -4865,7 +4887,7 @@ begin
 
     tlsLockStateToEvaluate:=Page.LockState;
     if tlsLockStateToEvaluate=tlsPathLocked then
-      if MsgBox(Format(rsMsgTabForOpeningInNewTab,[Page.Caption]), [msmbYes, msmbCancel], msmbCancel, msmbCancel) = mmrYes then
+      if MsgBox(nil, Format(rsMsgTabForOpeningInNewTab,[Page.Caption]), [msmbYes, msmbCancel], msmbCancel, msmbCancel) = mmrYes then
         tlsLockStateToEvaluate:=tlsDirsInNewTab;
 
     case tlsLockStateToEvaluate of
@@ -4896,10 +4918,10 @@ begin
             if not PageAlreadyExists then
             begin
               // Open in a new page, cloned view.
-              NewPage := ANotebook.NewPage(Page.FileView);
+              NewPage := ANotebook.NewPageInMainThread(Page.FileView);
               NewPage.FileView.AddFileSource(NewFileSource, NewPath);
             end;
-            NewPage.MakeActive;
+            TThread.Synchronize(nil, @NewPage.MakeActive);
           end;
         end;
     end;
@@ -5513,9 +5535,9 @@ begin
        if CloseLocked then
        begin
          if ShowButtonAll then
-           UserAnswer := MsgBox(Format(rsMsgCloseLockedTab, [ANoteBook.Page[iPageIndex].Caption]), [msmbYes, msmbAll, msmbNo, msmbCancel], msmbYes, msmbCancel)
+           UserAnswer := MsgBox(nil, Format(rsMsgCloseLockedTab, [ANoteBook.Page[iPageIndex].Caption]), [msmbYes, msmbAll, msmbNo, msmbCancel], msmbYes, msmbCancel)
          else
-           UserAnswer := MsgBox(Format(rsMsgCloseLockedTab, [ANoteBook.Page[iPageIndex].Caption]), [msmbYes, msmbNo, msmbCancel], msmbYes, msmbCancel);
+           UserAnswer := MsgBox(nil, Format(rsMsgCloseLockedTab, [ANoteBook.Page[iPageIndex].Caption]), [msmbYes, msmbNo, msmbCancel], msmbYes, msmbCancel);
 
          case UserAnswer of
           mmrNo:
@@ -8223,6 +8245,23 @@ begin
                    (OperationsManager.OperationsCount > 0);
 end;
 
+function TfrmMain.doFileSourceDefaultViewInMainThread(FileSource: IFileSource; var FileView: TFileView): Boolean;
+begin
+  FFileSourceInMainThread:= FileSource;
+  FFileViewInMainThread:= FileView;
+  TThread.Synchronize(nil, @self.callDoFileSourceDefaultViewFromMainThread);
+  FileView:= FFileViewInMainThread;
+  Result:= FDoFileSourceDefaultViewResultInMainThread;
+
+  FFileSourceInMainThread:= nil;
+  FFileViewInMainThread:= nil;
+end;
+
+procedure TfrmMain.callDoFileSourceDefaultViewFromMainThread;
+begin
+  FDoFileSourceDefaultViewResultInMainThread:= self.doFileSourceDefaultView(FFileSourceInMainThread, FFileViewInMainThread);
+end;
+
 procedure TfrmMain.SetPanelDrive(aPanel: TFilePanelSelect; Drive: PDrive; ActivateIfNeeded: Boolean);
 var
   Index: Integer;
@@ -8259,7 +8298,7 @@ begin
     if Drive^.DriveType = dtVirtual then
     begin
       if Drive^.FileSystem = 'VFS' then
-        Commands.DoOpenVirtualFileSystemList(aFileView)
+        Commands.DoOpenVirtualFileSystemList(EmptyStr, aFileView)
       else begin
         ChooseFileSource(aFileView, GetNetworkPath(Drive));
         if ActivateIfNeeded and (tb_activate_panel_on_click in gDirTabOptions) then
@@ -8433,6 +8472,10 @@ procedure TfrmMain.AppThemeChange(Sender: TObject);
 var
   Index: Integer;
 begin
+{$IFDEF DARWIN}
+  setThemeColor;
+{$ENDIF}
+
   UpdateNoteBook(LeftTabs);
   UpdateNoteBook(RightTabs);
 
@@ -8486,6 +8529,25 @@ begin
   TDarwinApplicationUtil.installFNKeyTap;
   Application.OnIdle:= nil;
 end;
+
+procedure TfrmMain.setThemeColor;
+var
+  drawEdgeColor: TCocoaConfigDrawEdgeColor;
+begin
+  if ThemeServices.IsDarkTheme then begin
+    drawEdgeColor.outLeftTop:= cl3DShadow;
+    drawEdgeColor.outRightBottom:= clInactiveBorder;
+    drawEdgeColor.innerLeftTop:= cl3DDkShadow;
+    drawEdgeColor.innerRightBottom:= clInactiveBorder;
+  end else begin
+    drawEdgeColor.outLeftTop:= cl3DLight;
+    drawEdgeColor.outRightBottom:= clSilver;
+    drawEdgeColor.innerLeftTop:= cl3DHiLight;
+    drawEdgeColor.innerRightBottom:= clSilver;
+  end;
+  CocoaConfigDrawEdge.color:= drawEdgeColor;
+end;
+
 {$ENDIF}
 
 {$IF (DEFINED(LCLQT) or DEFINED(LCLQT5) or DEFINED(LCLQT6)) and not DEFINED(MSWINDOWS)}

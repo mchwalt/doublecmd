@@ -192,7 +192,7 @@ var
   FileIndex: Integer;
   ACol, ARow: Integer;
 begin
-  if FThumbView.IsLoadingFileList then
+  if FThumbView.isLoadProcessing then
   begin
     FThumbView.HandleKeyDownWhenLoading(Key, Shift);
     Exit;
@@ -701,7 +701,7 @@ var
   AFile: TDisplayFile;
 begin
   if (csDestroying in ComponentState) or
-     (GetCurrentWorkType = fvwtCreate) or
+     isCreateWorkerWorking or
      IsEmpty then
     Exit;
 

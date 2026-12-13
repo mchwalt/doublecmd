@@ -84,6 +84,10 @@ type
   { TFileViewWithMainCtrl }
 
   TFileViewWithMainCtrl = class(TOrderedFileView)
+  protected
+    procedure onLoadProcessStarting; override;
+    procedure onLoadProcessFinished; override;
+
   private
 {$IFDEF LCLGTK2}
     FLastDoubleClickTime : TDateTime;
@@ -493,7 +497,7 @@ var
   UserWishForContextMenu: TUserWishForContextMenu = uwcmComplete;
   bUserWishJustActionMenu: boolean;
 begin
-  if IsLoadingFileList then Exit;
+  if self.isLoadProcessing then Exit;
 
   if Length(Params)>0 then
   begin
@@ -731,7 +735,8 @@ begin
   DoMainControlFileWork();
 
   NewTabIndex := TFileViewPage(NotebookPage).Notebook.ActivePageIndex;
-  if NewTabIndex<> OldTabIndex then TControl(Sender).Perform(LM_LBUTTONUP,0,0);
+  if NewTabIndex<> OldTabIndex then
+    TControl(Sender).Perform(LM_LBUTTONUP,0,0);
 end;
 {$ELSE}
 begin
@@ -748,7 +753,7 @@ begin
   // Needed for rename on mouse
   tmRenameFile.Enabled := False;
   FRenameFileIndex := -1;
-  if IsLoadingFileList then Exit;
+  if self.isLoadProcessing then Exit;
 {$IFDEF LCLGTK2}
   // Workaround for two doubleclicks being sent on GTK.
   if TooManyDoubleClicks then Exit;
@@ -767,7 +772,7 @@ begin
     Sleep(100);
     Application.ProcessMessages;
 {$ENDIF}
-    ChooseFile(FFiles[FileIndex]);
+    ChooseFileInNewThread(FFiles[FileIndex]);
   end
   else if gDblClickToParent and AtFileList then
   begin
@@ -944,7 +949,7 @@ procedure TFileViewWithMainCtrl.MainControlKeyDown(Sender: TObject; var Key: Wor
 var
   ScreenPoint: TPoint;
 begin
-  if IsLoadingFileList then Exit;
+  if self.isLoadProcessing then Exit;
 
   case Key of
 
@@ -1020,7 +1025,7 @@ begin
     Exit;
   end;
 
-  if IsLoadingFileList then Exit;
+  if self.isLoadProcessing then Exit;
 
   if IsFileIndexInRange(FileIndex) then
   begin
@@ -1278,7 +1283,7 @@ var
   FileIndex: PtrInt;
   AtFileList: Boolean;
 begin
-  if IsLoadingFileList then Exit;
+  if self.isLoadProcessing then Exit;
 
   FStartDrag := False;
   FRangeSelecting := False;
@@ -1344,7 +1349,7 @@ end;
 
 procedure TFileViewWithMainCtrl.MainControlUTF8KeyPress(Sender: TObject; var UTF8Key: TUTF8Char);
 begin
-  if IsLoadingFileList then Exit;
+  if self.isLoadProcessing then Exit;
 
   // check if ShiftState is equal to quick search / filter modes
   if quickSearch.CheckSearchOrFilter(UTF8Key) then
@@ -1367,6 +1372,18 @@ begin
     SetFocus;
   end;
   FWindowProc(TheMessage);
+end;
+
+procedure TFileViewWithMainCtrl.onLoadProcessStarting;
+begin
+  MainControl.Cursor:= crHourGlass;
+  inherited onLoadProcessStarting;
+end;
+
+procedure TFileViewWithMainCtrl.onLoadProcessFinished;
+begin
+  inherited onLoadProcessFinished;
+  MainControl.Cursor:= crDefault;
 end;
 
 function TFileViewWithMainCtrl.OnExDragBegin: Boolean;
@@ -1604,7 +1621,7 @@ var
   withExt: Boolean;
   extensionParam: String;
 begin
-  if IsLoadingFileList then
+  if self.isLoadProcessing then
     Exit;
 
   if NOT (fsoSetFileProperty in FileSource.GetOperationsTypes) then
@@ -1858,7 +1875,6 @@ end;
 procedure TFileViewWithMainCtrl.WorkerFinished(const Worker: TFileViewWorker);
 begin
   inherited WorkerFinished(Worker);
-  MainControl.Cursor := crDefault;
   // Update status line only
   if not (csDestroying in ComponentState) then UpdateInfoPanel;
 end;
@@ -2038,7 +2054,6 @@ end;
 procedure TFileViewWithMainCtrl.WorkerStarting(const Worker: TFileViewWorker);
 begin
   inherited WorkerStarting(Worker);
-  MainControl.Cursor := crHourGlass;
   UpdateInfoPanel; // Update status line only
 end;
 
