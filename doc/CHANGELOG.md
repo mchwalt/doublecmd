@@ -11,6 +11,8 @@ fork revision counter.
 
 ## [Unreleased]
 
+## [1.3.0-tc.15] - 2026-12-13
+
 ### Fixed
 - German Files menu: Alt+D, V opens "Vergleiche nach Inhalt" again (TC style).
 
