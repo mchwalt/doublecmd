@@ -11,6 +11,8 @@ fork revision counter.
 
 ## [Unreleased]
 
+## [1.3.0-tc.16] - 2026-12-13
+
 ### Changed
 - German main menu aligned with Total Commander (WCMD_DEU.MNU): TC accelerators
   and wording in Dateien, Markieren, Befehle, Netzwerk, Ansicht, Konfigurieren
