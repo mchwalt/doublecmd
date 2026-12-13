@@ -2176,7 +2176,7 @@ msgstr "Spaltenansicht"
 
 #: tfrmmain.actcomparecontents.caption
 msgid "Compare by &Contents"
-msgstr "Vergleiche nach &Inhalt"
+msgstr "&Vergleiche nach Inhalt"
 
 #: tfrmmain.actcomparedirectories.caption
 msgctxt "tfrmmain.actcomparedirectories.caption"
@@ -2536,7 +2536,7 @@ msgstr "Verkleinern"
 
 #: tfrmmain.actmakedir.caption
 msgid "Create &Directory"
-msgstr "&Verzeichnis erstellen"
+msgstr "Verzeichnis &erstellen"
 
 #: tfrmmain.actmapnetworkdrive.caption
 msgid "Map Network Drive..."

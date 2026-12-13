@@ -11,6 +11,10 @@ fork revision counter.
 
 ## [Unreleased]
 
+### Fixed
+- German Files menu: Alt+D, V opens "Vergleiche nach Inhalt" again (TC style);
+  "Verzeichnis erstellen" moved to E to avoid a duplicate accelerator.
+
 ### Changed (via upstream merge)
 - Non-blocking directory loading: changing directories (incl. history, address bar,
   path header, Left arrow to parent) and loading WFX plugins now run in a background
