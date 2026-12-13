@@ -11,6 +11,26 @@ fork revision counter.
 
 ## [Unreleased]
 
+### Changed (via upstream merge)
+- Non-blocking directory loading: changing directories (incl. history, address bar,
+  path header, Left arrow to parent) and loading WFX plugins now run in a background
+  thread, so the UI no longer freezes on slow file sources.
+- Faster file list and file properties loading (improved hash lists).
+
+### Added (via upstream merge)
+- libffmpegthumbnailer v5 support for video thumbnails (Linux).
+
+### Fixed (via upstream merge)
+- Executing files, commands and external tools in the external terminal.
+- File associations: icon path can be changed and removed again.
+- MultiArc: correct exit code, no over-wide error message box.
+- FTP: empty path passed to FsFindFirstW.
+- DateTimePicker manual input; wrong DragOver result (Qt).
+
+### Internal
+- Merged upstream Double Commander up to `7282ab288` (53 commits on top of tc.14),
+  no conflicts. New unit `uthreadcoordinator.pas`.
+
 ## [1.3.0-tc.14] - 2026-11-30
 
 ### Changed (via upstream merge)
