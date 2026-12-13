@@ -2063,7 +2063,7 @@ msgstr "Dateiname in die Befehlszeile einfügen"
 
 #: tfrmmain.actaddnewsearch.caption
 msgid "New search instance..."
-msgstr "Neues Suchfenster …"
+msgstr "&Neues Suchfenster …"
 
 #: tfrmmain.actaddpathandfilenametocmdline.caption
 msgid "Add path and file name to command line"
@@ -2088,7 +2088,7 @@ msgstr "Benchmark"
 
 #: tfrmmain.actbriefview.caption
 msgid "Brief view"
-msgstr "Kompakte Ansicht"
+msgstr "&Kurz"
 
 #: tfrmmain.actbriefview.hint
 msgid "Brief View"
@@ -2096,7 +2096,7 @@ msgstr "Kompakte Ansicht"
 
 #: tfrmmain.actcalculatespace.caption
 msgid "Calculate &Occupied Space"
-msgstr "Belegten &Speicherplatz berechnen"
+msgstr "Speicher&bedarf ermitteln …"
 
 #: tfrmmain.actcallplatformfunctions.caption
 msgid "Call platform functions"
@@ -2124,11 +2124,11 @@ msgstr "Zum Stammverzeichnis wechseln"
 
 #: tfrmmain.actchecksumcalc.caption
 msgid "Calculate Check&sum..."
-msgstr "Prüf&summe berechnen …"
+msgstr "Erzeu&ge Prüfsummen …"
 
 #: tfrmmain.actchecksumverify.caption
 msgid "&Verify Checksum..."
-msgstr "Prüfsumme verifizieren …"
+msgstr "Veri&fiziere Prüfsummen …"
 
 #: tfrmmain.actclearlogfile.caption
 msgid "Clear log file"
@@ -2168,7 +2168,7 @@ msgstr "Vorigen Befehl aus Verlauf in der Befehlszeile einstellen"
 
 #: tfrmmain.actcolumnsview.caption
 msgid "Full"
-msgstr "Ausführlich"
+msgstr "&Lang"
 
 #: tfrmmain.actcolumnsview.hint
 msgid "Columns View"
@@ -2176,12 +2176,12 @@ msgstr "Spaltenansicht"
 
 #: tfrmmain.actcomparecontents.caption
 msgid "Compare by &Contents"
-msgstr "&Vergleiche nach Inhalt"
+msgstr "&Vergleich nach Inhalt …"
 
 #: tfrmmain.actcomparedirectories.caption
 msgctxt "tfrmmain.actcomparedirectories.caption"
 msgid "Compare Directories"
-msgstr "Verzeichnisse vergleichen"
+msgstr "&Verzeichnisse vergleichen"
 
 #: tfrmmain.actcomparedirectories.hint
 msgctxt "TFRMMAIN.ACTCOMPAREDIRECTORIES.HINT"
@@ -2190,20 +2190,20 @@ msgstr "Verzeichnisse vergleichen"
 
 #: tfrmmain.actconfigarchivers.caption
 msgid "Configuration of Archivers"
-msgstr "Konfiguration der Packer"
+msgstr "Konfiguration der &Packer"
 
 #: tfrmmain.actconfigdirhotlist.caption
 msgctxt "tfrmmain.actconfigdirhotlist.caption"
 msgid "Configuration of Directory Hotlist"
-msgstr "Konfiguration der ☆-Verzeichnisliste"
+msgstr "Konfiguration der ☆-&Verzeichnisliste"
 
 #: tfrmmain.actconfigfavoritetabs.caption
 msgid "Configuration of Favorite Tabs"
-msgstr "Konfiguration der ☆-Tabs"
+msgstr "&Konfiguration der ☆-Tabs"
 
 #: tfrmmain.actconfigfoldertabs.caption
 msgid "Configuration of folder tabs"
-msgstr "Konfiguration der Tabs"
+msgstr "Konfiguration der Ta&bs"
 
 #: tfrmmain.actconfighotkeys.caption
 msgctxt "tfrmmain.actconfighotkeys.caption"
@@ -2216,11 +2216,11 @@ msgstr "Konfiguration der Plugins"
 
 #: tfrmmain.actconfigsavepos.caption
 msgid "Save Position"
-msgstr "Position und Größe von DC merken"
+msgstr "P&osition speichern"
 
 #: tfrmmain.actconfigsavesettings.caption
 msgid "Save Settings"
-msgstr "Einstellungen speichern"
+msgstr "Einstellungen &speichern"
 
 #: tfrmmain.actconfigsearches.caption
 msgid "Configuration of searches"
@@ -2259,19 +2259,19 @@ msgstr "Alle Tabs auf die gegenüberliegende Seite kopieren"
 
 #: tfrmmain.actcopyfiledetailstoclip.caption
 msgid "Copy all shown &columns"
-msgstr "Alle markierten Daten in die Zwischenablage kopieren"
+msgstr "Kopiere Namen mit &allen Details"
 
 #: tfrmmain.actcopyfullnamestoclip.caption
 msgid "Copy Filename(s) with Full &Path"
-msgstr "Dateinamen mit komplettem &Pfad kopieren"
+msgstr "Kopiere Namen mit &Pfad in Zwischenablage"
 
 #: tfrmmain.actcopynamestoclip.caption
 msgid "Copy &Filename(s) to Clipboard"
-msgstr "Datei&namen in die Zwischenablage kopieren"
+msgstr "Kopiere markierte &Namen in Zwischenablage"
 
 #: tfrmmain.actcopynetnamestoclip.caption
 msgid "Copy names with UNC path"
-msgstr "Namen mit UNC-Pfad kopieren"
+msgstr "Namen mit &UNC-Pfad kopieren"
 
 #: tfrmmain.actcopynoask.caption
 msgid "Copy files without asking for confirmation"
@@ -2320,11 +2320,11 @@ msgstr "Verzeichnisverlauf"
 
 #: tfrmmain.actdirhotlist.caption
 msgid "Directory &Hotlist"
-msgstr "☆-Verzeichnisliste"
+msgstr "☆-&Verzeichnisliste"
 
 #: tfrmmain.actdoanycmcommand.caption
 msgid "Execute &internal command..."
-msgstr "Internen Befehl ausführen …"
+msgstr "&Internen Befehl ausführen …"
 
 #: tfrmmain.actdoanycmcommand.hint
 msgid "Select any command and execute it"
@@ -2337,7 +2337,7 @@ msgstr "Bearbeiten"
 
 #: tfrmmain.acteditcomment.caption
 msgid "Edit Co&mment..."
-msgstr "Beschreibung bearbeiten (descript.ion)"
+msgstr "Komme&ntar bearbeiten …"
 
 #: tfrmmain.acteditnew.caption
 msgid "Edit new file"
@@ -2353,7 +2353,7 @@ msgstr ""
 
 #: tfrmmain.actexchange.caption
 msgid "Swap &Panels"
-msgstr "Dateifenster tauschen"
+msgstr "&Fenster tauschen"
 
 #: tfrmmain.actexecutescript.caption
 msgid "Execute Script"
@@ -2362,31 +2362,31 @@ msgstr "Script ausführen"
 #: tfrmmain.actexit.caption
 msgctxt "TFRMMAIN.ACTEXIT.CAPTION"
 msgid "E&xit"
-msgstr "&Beenden"
+msgstr "Beenden"
 
 #: tfrmmain.actextractfiles.caption
 msgid "&Extract Files..."
-msgstr "Dateien entpacken …"
+msgstr "&Entpacken …"
 
 #: tfrmmain.actfileassoc.caption
 msgid "Configuration of File &Associations"
-msgstr "Konfiguration der Dateityp-Zuordnungen"
+msgstr "Konfiguration der Dateityp-&Zuordnungen"
 
 #: tfrmmain.actfilelinker.caption
 msgid "Com&bine Files..."
-msgstr "Dateien zusammenfügen …"
+msgstr "Dateien &zusammenfügen …"
 
 #: tfrmmain.actfileproperties.caption
 msgid "Show &File Properties"
-msgstr "Dateiei&genschaften anzeigen"
+msgstr "Eigen&schaften …"
 
 #: tfrmmain.actfilespliter.caption
 msgid "Spl&it File..."
-msgstr "Datei aufteilen …"
+msgstr "Datei &aufspalten …"
 
 #: tfrmmain.actflatview.caption
 msgid "&Flat view"
-msgstr "\"&Flache\" Darstellung  (ESC zum Abbrechen)"
+msgstr "Zweigansicht (mit &Unterverzeichnissen)"
 
 #: tfrmmain.actflatviewsel.caption
 msgid "&Flat view, only selected"
@@ -2446,7 +2446,7 @@ msgstr "Hilfe &Index"
 
 #: tfrmmain.acthorizontalfilepanels.caption
 msgid "&Horizontal Panels Mode"
-msgstr "&Horizontal getrennte Dateifenster"
+msgstr "Ve&rtikale Anordnung"
 
 #: tfrmmain.actkeyboard.caption
 msgid "&Keyboard"
@@ -2514,11 +2514,11 @@ msgstr "Liste von Dateien/Verzeichnissen von der angegebenen Text-Datei laden"
 
 #: tfrmmain.actloadselectionfromclip.caption
 msgid "Load Selection from Clip&board"
-msgstr "Auswahl aus der &Zwischenablage laden"
+msgstr "Auswahl aus &Zwischenablage laden"
 
 #: tfrmmain.actloadselectionfromfile.caption
 msgid "&Load Selection from File..."
-msgstr "Auswah&l aus Datei laden …"
+msgstr "Auswahl aus Datei &laden …"
 
 #: tfrmmain.actloadtabs.caption
 msgid "&Load Tabs from File"
@@ -2540,11 +2540,11 @@ msgstr "&Verzeichnis erstellen"
 
 #: tfrmmain.actmapnetworkdrive.caption
 msgid "Map Network Drive..."
-msgstr "Netzwerklaufwerk mappen …"
+msgstr "Netzlauf&werke verbinden …"
 
 #: tfrmmain.actmarkcurrentextension.caption
 msgid "Select All with the Same E&xtension"
-msgstr "Alle mit gleicher &Erweiterung wählen"
+msgstr "Alle Dateien mit gle&icher Erweiterung markieren"
 
 #: tfrmmain.actmarkcurrentname.caption
 msgid "Select all files with same name"
@@ -2560,23 +2560,23 @@ msgstr "Alle im gleichen Pfad wählen"
 
 #: tfrmmain.actmarkinvert.caption
 msgid "&Invert Selection"
-msgstr "Auswahl um&kehren"
+msgstr "Aus&wahl umkehren"
 
 #: tfrmmain.actmarkmarkall.caption
 msgid "&Select All"
-msgstr "Alle wählen"
+msgstr "Alle &Dateien markieren"
 
 #: tfrmmain.actmarkminus.caption
 msgid "Unselect a Gro&up..."
-msgstr "Gru&ppe abwählen …"
+msgstr "Gruppenauswahl &rückgängig …"
 
 #: tfrmmain.actmarkplus.caption
 msgid "Select a &Group..."
-msgstr "&Gruppe wählen …"
+msgstr "&Gruppe markieren …"
 
 #: tfrmmain.actmarkunmarkall.caption
 msgid "&Unselect All"
-msgstr "Alle a&bwählen"
+msgstr "K&eine Datei markieren"
 
 #: tfrmmain.actminimize.caption
 msgid "Minimize window"
@@ -2592,15 +2592,15 @@ msgstr "Aktuellen Tab nach rechts bewegen"
 
 #: tfrmmain.actmultirename.caption
 msgid "Multi-&Rename Tool"
-msgstr "Meh&rfaches umbenennen"
+msgstr "&Mehrfach-Umbenenn-Tool …"
 
 #: tfrmmain.actnetworkconnect.caption
 msgid "Network &Connect..."
-msgstr "Net&zwerk verbinden …"
+msgstr "FT&P/Netzwerk verbinden …"
 
 #: tfrmmain.actnetworkdisconnect.caption
 msgid "Network &Disconnect"
-msgstr "Netzwerk &trennen"
+msgstr "Netzwerkverbindung tr&ennen"
 
 #: tfrmmain.actnetworkquickconnect.caption
 msgid "Network &Quick Connect..."
@@ -2641,19 +2641,19 @@ msgstr "Laufwerk/Medium per Index öffnen"
 
 #: tfrmmain.actopenvirtualfilesystemlist.caption
 msgid "Open &VFS List"
-msgstr "&VFS-Liste öffnen"
+msgstr "VFS-&Liste öffnen"
 
 #: tfrmmain.actoperationsviewer.caption
 msgid "Operations &Viewer"
-msgstr "Vorgänge in Warteschlange"
+msgstr "Vorgänge in &Warteschlange"
 
 #: tfrmmain.actoptions.caption
 msgid "&Options..."
-msgstr "&Optionen …"
+msgstr "&Einstellungen …"
 
 #: tfrmmain.actpackfiles.caption
 msgid "&Pack Files..."
-msgstr "Dateien packen …"
+msgstr "&Packen …"
 
 #: tfrmmain.actpanelssplitterperpos.caption
 msgid "Set splitter position"
@@ -2685,7 +2685,7 @@ msgstr "S&chnellansicht"
 
 #: tfrmmain.actrefresh.caption
 msgid "&Refresh"
-msgstr "A&ktualisieren"
+msgstr "&Quelle neu einlesen"
 
 #: tfrmmain.actreloadfavoritetabs.caption
 msgid "Reload the last Favorite Tabs loaded"
@@ -2719,11 +2719,11 @@ msgstr "Erneut in zuletzt geladenem ☆-Tab speichern"
 
 #: tfrmmain.actrestoreselection.caption
 msgid "&Restore Selection"
-msgstr "Auswahl w&iederherstellen"
+msgstr "Auswahl wieder&herstellen"
 
 #: tfrmmain.actreverseorder.caption
 msgid "Re&verse Order"
-msgstr "&Umgekehrt anordnen"
+msgstr "Ab&steigend sortieren"
 
 #: tfrmmain.actrightbriefview.caption
 msgid "Brief view on right panel"
@@ -2787,11 +2787,11 @@ msgstr "Alle dargestellten Spalten in einer Datei speichern"
 
 #: tfrmmain.actsaveselection.caption
 msgid "Sa&ve Selection"
-msgstr "Auswahl speiche&rn"
+msgstr "Auswahl mer&ken"
 
 #: tfrmmain.actsaveselectiontofile.caption
 msgid "Save S&election to File..."
-msgstr "Auswa&hl in Datei speichern …"
+msgstr "Auswahl in Datei &speichern …"
 
 #: tfrmmain.actsavetabs.caption
 msgid "&Save Tabs to File"
@@ -2819,7 +2819,7 @@ msgstr "Alle Tabs gesperrt, Verzeichniswechsel möglich"
 
 #: tfrmmain.actsetfileproperties.caption
 msgid "Change &Attributes..."
-msgstr "Dateieigensch&aften ändern …"
+msgstr "&Dateiattribute ändern …"
 
 #: tfrmmain.actsetsortmode.caption
 msgid "Set Sort Mode"
@@ -2864,7 +2864,7 @@ msgstr "Menü"
 
 #: tfrmmain.actshowsysfiles.caption
 msgid "Show &Hidden/System Files"
-msgstr "Versteckte und Systemdateien anzeigen"
+msgstr "Versteckte und S&ystemdateien anzeigen"
 
 #: tfrmmain.actshowtabslist.caption
 msgid "Show Tabs List"
@@ -2904,7 +2904,7 @@ msgstr "\"Dateinamen nicht anzeigen\"-Liste ein-/ausschalten"
 
 #: tfrmmain.actsymlink.caption
 msgid "Create Symbolic &Link..."
-msgstr "Symlink erstellen …"
+msgstr "Sym&link erstellen …"
 
 #: tfrmmain.actsyncchangedir.caption
 msgid "Synchronous navigation"
@@ -2920,16 +2920,16 @@ msgstr "Verzeichnisse s&ynchronisieren …"
 
 #: tfrmmain.acttargetequalsource.caption
 msgid "Target &= Source"
-msgstr "Ziel = &Quelle"
+msgstr "Fenster &angleichen (Ziel = Quelle)"
 
 #: tfrmmain.acttestarchive.caption
 msgid "&Test Archive(s)"
-msgstr "Archiv(e) &testen"
+msgstr "&Teste Archiv(e) …"
 
 #: tfrmmain.actthumbnailsview.caption
 msgctxt "tfrmmain.actthumbnailsview.caption"
 msgid "Thumbnails"
-msgstr "Vorschaubilder"
+msgstr "M&iniaturansicht"
 
 #: tfrmmain.actthumbnailsview.hint
 msgid "Thumbnails View"
@@ -2949,7 +2949,7 @@ msgstr "&Markiertes Verzeichnis in das rechte Fenster bewegen"
 
 #: tfrmmain.acttreeview.caption
 msgid "&Tree View Panel"
-msgstr "Verzeichnisbaum-Feld"
+msgstr "&Verzeichnisbaum"
 
 #: tfrmmain.actuniversalsingledirectsort.caption
 msgid "Sort according to parameters"
@@ -2957,7 +2957,7 @@ msgstr "Anhand von Parametern sortieren"
 
 #: tfrmmain.actunmarkcurrentextension.caption
 msgid "Unselect All with the Same Ex&tension"
-msgstr "Alle mit gleicher Erweiterung abwählen"
+msgstr "Alle Dateien mit gleicher Erweiterung ent&markieren"
 
 #: tfrmmain.actunmarkcurrentname.caption
 msgid "Unselect all files with same name"
@@ -2994,15 +2994,15 @@ msgstr "Logdatei anzeigen"
 
 #: tfrmmain.actviewsearches.caption
 msgid "View current search instances"
-msgstr "Aktuelle Suchfenster anzeigen"
+msgstr "Aktuelle Suchfenster an&zeigen"
 
 #: tfrmmain.actvisithomepage.caption
 msgid "&Visit Double Commander Website"
-msgstr "&Homepage von Double Commander öffnen"
+msgstr "&Website von Double Commander besuchen"
 
 #: tfrmmain.actwipe.caption
 msgid "Wipe"
-msgstr "Gründlich löschen  (nur HDD)"
+msgstr "Gründl&ich löschen (nur HDD)"
 
 #: tfrmmain.actworkwithdirectoryhotlist.caption
 msgid "Work with Directory Hotlist and parameters"
@@ -3211,11 +3211,11 @@ msgstr "&Befehle"
 
 #: tfrmmain.mnuconfig.caption
 msgid "C&onfiguration"
-msgstr "K&onfigurieren"
+msgstr "&Konfigurieren"
 
 #: tfrmmain.mnufavoritetabs.caption
 msgid "F&avorites"
-msgstr "☆-&Tabs"
+msgstr "☆-Tab&s"
 
 #: tfrmmain.mnufiles.caption
 msgid "&Files"
@@ -3238,7 +3238,7 @@ msgstr "&Netzwerk"
 #: tfrmmain.mnuopenstash.caption
 msgctxt "tfrmmain.mnuopenstash.caption"
 msgid "Open Stash"
-msgstr ""
+msgstr "S&tash öffnen"
 
 #: tfrmmain.mnushow.caption
 msgctxt "tfrmmain.mnushow.caption"
@@ -11382,11 +11382,11 @@ msgstr "Oktal"
 
 #: ulng.rsmnucreateshortcut
 msgid "Create Shortcut..."
-msgstr "Verknüpfung erstellen …"
+msgstr "Verknüpfung e&rstellen …"
 
 #: ulng.rsmnudisconnectnetworkdrive
 msgid "Disconnect Network Drive..."
-msgstr "Netzwerklaufwerk trennen …"
+msgstr "Netzlaufwerke t&rennen …"
 
 #: ulng.rsmnuedit
 msgctxt "ulng.rsmnuedit"

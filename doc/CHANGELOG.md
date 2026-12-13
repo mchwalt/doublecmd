@@ -11,6 +11,14 @@ fork revision counter.
 
 ## [Unreleased]
 
+### Changed
+- German main menu aligned with Total Commander (WCMD_DEU.MNU): TC accelerators
+  and wording in Dateien, Markieren, Befehle, Netzwerk, Ansicht, Konfigurieren
+  (Alt+K) and Hilfe, e.g. Alt+D,P/E packen/entpacken, Alt+M,D/E alle/keine markieren,
+  Alt+B,F Fenster tauschen, Alt+A,K/L Kurz/Lang. Fork-only entries got free
+  letters, no letter is used twice per menu; "☆-Tabs" moved to Alt+S.
+  German language file only.
+
 ## [1.3.0-tc.15] - 2026-12-13
 
 ### Fixed
