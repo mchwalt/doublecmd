@@ -11,7 +11,7 @@ tweaks and a few small features on top.
 ## Changelog
 
 See [`doc/CHANGELOG.md`](doc/CHANGELOG.md) for the versioned history of this fork's changes
-(current: `1.3.0-tc.16`). For upstream Double Commander changes see the
+(current: `1.3.0-tc.17`). For upstream Double Commander changes see the
 [upstream releases](https://github.com/doublecmd/doublecmd/releases).
 
 ## What this fork changes

@@ -11,10 +11,34 @@ fork revision counter.
 
 ## [Unreleased]
 
+## [1.3.0-tc.17] - 2026-12-20
+
 ### Fixed
 - German Tabs and ☆-Tabs menus: no duplicate accelerators any more (O, S), and
   all entries incl. Tab options have a letter (e.g. Alt+T,V previous tab,
   Alt+T,P save tabs to file, Alt+T,D close duplicate tabs).
+
+### Added (via upstream merge)
+- Copy dialog (F5): "Copy to all selected folders/links" - copies into every folder
+  selected in the target panel (German: "In alle markierten Ordner/Links kopieren").
+  Sits above the fork's "Keep directory structure (flat view)" checkbox.
+- Switch tabs with the mouse wheel (Windows).
+
+### Changed (via upstream merge)
+- Non-blocking file views, continued: WCX, WDX, WLX, DSX and WFX plugins load on
+  background threads; WFX plugins can run commands in the background (FTP plugin).
+
+### Fixed (via upstream merge)
+- WFX move no longer removes the source folder when files are left in it.
+- Drag and drop: modifier keys released with the mouse button are respected;
+  right-click drag shows the context menu again.
+- Crash on Right arrow in a directory without files; several FileView threading
+  crashes and deadlocks.
+- Wrong text colours on tabs/menus after a dark/light theme switch (Qt 5/6).
+
+### Internal
+- Merged upstream Double Commander up to `c8da70d6a` (51 commits on top of tc.16);
+  one conflict in the copy/move options dialog resolved by keeping both checkboxes.
 
 ## [1.3.0-tc.16] - 2026-12-13
 
