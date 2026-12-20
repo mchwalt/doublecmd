@@ -53,6 +53,7 @@ uses
   {$ENDIF}
   {$IFDEF LCLQT6}
   uQtWSControls,
+  uQtWSStdCtrls,
   uQtWSMenus,
   {$IFNDEF LCL_VER_499}
   uQtWSButtons,

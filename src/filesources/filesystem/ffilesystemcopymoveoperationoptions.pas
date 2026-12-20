@@ -18,6 +18,7 @@ type
   TFileSystemCopyMoveOperationOptionsUI = class(TFileSourceOperationOptionsUI)
     btnSearchTemplate: TKASButton;
     cbCheckFreeSpace: TCheckBox;
+    cbCopyToSelected: TCheckBox;
     cbCorrectLinks: TCheckBox;
     cbDropReadOnlyFlag: TCheckBox;
     cbFollowLinks: TCheckBox;
@@ -56,7 +57,12 @@ type
     procedure SetOperationOptions(Operation: TObject); override;
   end;
 
+  { TFileSystemCopyOperationOptionsUI }
+
   TFileSystemCopyOperationOptionsUI = class(TFileSystemCopyMoveOperationOptionsUI)
+  protected
+    function GetSelectedFolders: String;
+    function HasSelectedFolders: Boolean;
   public
     constructor Create(AOwner: TComponent; AFileSource: IInterface); override;
   end;
@@ -70,7 +76,7 @@ implementation
 
 uses
   uGlobs, uLng, uFileSourceOperationOptions, DCOSUtils, DCStrUtils,
-  fFindDlg, uFileCopyEx;
+  fMain, fFindDlg, uFileCopyEx, uDisplayFile;
 
 procedure SetCopyOption(var Options: TCopyAttributesOptions; Option: TCopyAttributesOption; IsSet: Boolean);
 begin
@@ -288,6 +294,10 @@ begin
     ReserveSpace := cbReserveSpace.Checked;
     Verify := chkVerify.Checked;
     FlatViewKeepStructure := cbFlatViewKeepStructure.Checked;
+    if cbCopyToSelected.Checked then
+    begin
+      TargetPath:= TFileSystemCopyOperationOptionsUI(Self).GetSelectedFolders;
+    end;
     if Assigned(FTemplate) then
     begin
       SearchTemplate := FTemplate;
@@ -346,10 +356,48 @@ end;
 
 { TFileSystemCopyOperationOptionsUI }
 
+function TFileSystemCopyOperationOptionsUI.GetSelectedFolders: String;
+var
+  I: Integer;
+  AFile: TDisplayFile;
+  AFiles: TDisplayFiles;
+begin
+  Result:= EmptyStr;
+  AFiles:= frmMain.NotActiveFrame.DisplayFiles;
+
+  for I:= 0 to AFiles.Count - 1 do
+  begin
+    AFile:= AFiles[I];
+    if AFile.Selected and (AFile.FSFile.IsDirectory or AFile.FSFile.IsLinkToDirectory) then
+    begin
+      Result += AFile.FSFile.FullPath + PathDelim + #0;
+    end;
+  end;
+end;
+
+function TFileSystemCopyOperationOptionsUI.HasSelectedFolders: Boolean;
+var
+  I: Integer;
+  AFile: TDisplayFile;
+  AFiles: TDisplayFiles;
+begin
+  AFiles:= frmMain.NotActiveFrame.DisplayFiles;
+
+  for I:= 0 to AFiles.Count - 1 do
+  begin
+    AFile:= AFiles[I];
+    if AFile.Selected and (AFile.FSFile.IsDirectory or AFile.FSFile.IsLinkToDirectory) then
+      Exit(True);
+  end;
+  Result := False;
+end;
+
 constructor TFileSystemCopyOperationOptionsUI.Create(AOwner: TComponent; AFileSource: IInterface);
 begin
   inherited;
   cbFollowLinks.Visible := True;
+  cbCopyToSelected.Visible := True;
+  cbCopyToSelected.Enabled := HasSelectedFolders;
   cbDropReadOnlyFlag.Visible := (FileCopyEx = nil);
 end;
 

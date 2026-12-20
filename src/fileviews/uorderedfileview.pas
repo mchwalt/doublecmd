@@ -50,8 +50,8 @@ type
     procedure JumpEditExit(Sender: TObject);
     procedure AsyncShowJumpEditor(Data: PtrInt);  //<en deferred open (after key handling)
     procedure pmOperationsCancelClick(Sender: TObject);
-    procedure quickSearchChangeSearch(Sender: TObject; ASearchText: String; const ASearchOptions: TQuickSearchOptions; InvertSelection: Boolean = False);
-    procedure quickSearchChangeFilter(Sender: TObject; AFilterText: String; const AFilterOptions: TQuickSearchOptions);
+    procedure quickSearchChangeSearch(const param: TOnQuickSearchChangedParam);
+    procedure quickSearchChangeFilter(const param: TOnQuickSearchChangedParam);
     procedure quickSearchExecute(Sender: TObject);
     procedure quickSearchHide(Sender: TObject);
     procedure UpdateRangeSelectionState;
@@ -76,7 +76,7 @@ type
     procedure DoHandleKeyDownWhenLoading(var Key: Word; Shift: TShiftState); override;
     procedure DoSelectionChanged; override; overload;
     procedure DoSelectionChanged(FileIndex: PtrInt); overload;
-    procedure EnsureDisplayProperties; override;
+    procedure DoEnsureDisplayProperties; override;
     function GetActiveDisplayFile: TDisplayFile; override;
     function GetActiveFileIndex: PtrInt; virtual; abstract;
     function GetFileRect(FileIndex: PtrInt): TRect; virtual; abstract;
@@ -109,7 +109,7 @@ type
 
   public
     procedure CloneTo(AFileView: TFileView); override;
-    procedure SetActiveFile(aFilePath: String); override; overload;
+    procedure SetActiveFilename(aFilePath: String); override; overload;
     procedure ChangePathAndSetActiveFile(aFilePath: String); override; overload;
     procedure SetFocus; override;
     function IntfUTF8KeyPress(var UTF8Key: TUTF8Char;
@@ -567,7 +567,7 @@ begin
   UpdateRangeSelectionState;
 end;
 
-procedure TOrderedFileView.EnsureDisplayProperties;
+procedure TOrderedFileView.DoEnsureDisplayProperties;
 var
   VisibleFiles: TRange;
   i: Integer;
@@ -742,39 +742,39 @@ begin
   end;
 end;
 
-procedure TOrderedFileView.quickSearchChangeFilter(Sender: TObject; AFilterText: String; const AFilterOptions: TQuickSearchOptions);
+procedure TOrderedFileView.quickSearchChangeFilter(const param: TOnQuickSearchChangedParam);
 begin
-  if not ((FFileFilter = '') and (AFilterText = '')) then
+  if not ((FFileFilter = '') and (param.text = '')) then
     Active := True;
 
   // position in file before filtering, otherwise position could be lost if
   // current file is filtered out causing jumps
-  SearchFile(AFilterText,';,', AFilterOptions);
+  SearchFile(param.text,';,', param.options);
 
-  SetFileFilter(AFilterText, AFilterOptions);
+  SetFileFilter(param.text, param.options);
 
-  lblFilter.Caption := Format('(%s: %s)', [rsFilterStatus, AFilterText]);
+  lblFilter.Caption := Format('(%s: %s)', [rsFilterStatus, param.text]);
   lblFilter.Visible := Filtered;
 end;
 
-procedure TOrderedFileView.quickSearchChangeSearch(Sender: TObject; ASearchText: String; const ASearchOptions: TQuickSearchOptions; InvertSelection: Boolean = False);
+procedure TOrderedFileView.quickSearchChangeSearch(const param: TOnQuickSearchChangedParam);
 var
   Index, MaybeFoundIndex: PtrInt;
 begin
   Index:=GetActiveFileIndex;
   Active := True;
-  SearchFile(ASearchText,';, ', ASearchOptions, InvertSelection);
+  SearchFile(param.text,';, ', param.options, param.invertSelection);
   MaybeFoundIndex:=GetActiveFileIndex;
 
-  if (MaybeFoundIndex <= Index) AND (ASearchOptions.CancelSearchMode=qscmCancelIfNoFound) then
+  if (MaybeFoundIndex <= Index) AND (param.options.CancelSearchMode=qscmCancelIfNoFound) then
   begin
     SetActiveFile(Index-1);
     quickSearch.Finalize;
   end
   else
   begin
-    lblFilter.Caption := Format('(%s: %s)', [rsSearchStatus, ASearchText]);
-    lblFilter.Visible := (ASearchText<>EmptyStr);
+    lblFilter.Caption := Format('(%s: %s)', [rsSearchStatus, param.text]);
+    lblFilter.Visible := (param.text<>EmptyStr);
   end;
 end;
 
@@ -996,7 +996,7 @@ begin
     end;
 end;
 
-procedure TOrderedFileView.SetActiveFile(aFilePath: String);
+procedure TOrderedFileView.SetActiveFilename(aFilePath: String);
 begin
   if isCreateWorkerWorking then
   begin
@@ -1021,7 +1021,7 @@ begin
   else
   begin
     CurrentPath := ExtractFileDir(aFilePath);
-    SetActiveFile(ExtractFileName(aFilePath));
+    SetActiveFilename(ExtractFileName(aFilePath));
   end;
 end;
 
