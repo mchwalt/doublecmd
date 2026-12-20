@@ -85,7 +85,7 @@ msgstr "D&atum/Zeit kopieren"
 
 #: tfilesystemcopymoveoperationoptionsui.cbcopytoselected.caption
 msgid "Copy to all &selected folders/links"
-msgstr ""
+msgstr "In alle &markierten Ordner/Links kopieren"
 
 #: tfilesystemcopymoveoperationoptionsui.cbcorrectlinks.caption
 msgid "Correct lin&ks"
